@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090e18">
+  <meta name="description" content="RIFT.IO — enter the arena, absorb the city and become the biggest portal.">
+  <title>RIFT.IO — Own the void</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main id="main-menu" class="menu-screen">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="RIFT.IO Startseite">
+        <span class="brand-mark"><span></span><i></i></span>
+        <span class="brand-word">RIFT<span>.IO</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <button class="nav-link active" data-panel="play">PLAY</button>
+        <button class="nav-link" data-panel="locker">LOCKER</button>
+        <button class="nav-link" data-panel="profile">PROFILE</button>
+        <button class="nav-link" data-panel="settings">SETTINGS</button>
+      </nav>
+      <div class="topbar-right">
+        <div class="online-pill"><span class="live-dot"></span><strong id="global-online">0</strong><small>ONLINE</small></div>
+        <button class="icon-button" id="help-btn" aria-label="Spielhilfe" title="Spielhilfe">?</button>
+      </div>
+    </header>
+
+    <section class="hero-layout">
+      <div class="hero-left">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A NEW KIND OF CITY EATER <span class="eyebrow-tag">SEASON 01</span></div>
+        <h1>OWN THE<br><span class="gradient-word">VOID.</span></h1>
+        <p class="hero-copy">A city full of matter. One hungry rift. Grow from a tiny anomaly into the force that swallows the skyline.</p>
+        <div class="hero-actions">
+          <button class="primary-button" id="play-button"><span class="button-icon">↗</span><span>ENTER THE RIFT</span><span class="button-arrow">→</span></button>
+          <div class="round-info"><span class="round-clock">◷</span><span><b>03:00</b><small>PER ROUND</small></span></div>
+        </div>
+        <div class="hero-footnote"><span class="ping-dot"></span> REAL-TIME MULTIPLAYER <span class="footnote-divider">/</span> UP TO 12 RIFTS PER ARENA</div>
+      </div>
+
+      <div class="hero-art" aria-label="Illustration eines leuchtenden Gravitationsportals">
+        <div class="art-orbit orbit-a"></div>
+        <div class="art-orbit orbit-b"></div>
+        <div class="art-orbit orbit-c"></div>
+        <div class="art-city city-back">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="art-city city-front">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="art-portal">
+          <div class="portal-ring ring-one"></div>
+          <div class="portal-ring ring-two"></div>
+          <div class="portal-core"></div>
+          <div class="portal-glint"></div>
+        </div>
+        <span class="art-coordinate coord-one">RIFT 01 / 03</span>
+        <span class="art-coordinate coord-two">40° 42' 51.2"N</span>
+        <span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span>
+        <div class="art-label"><span class="live-dot"></span> ANOMALY DETECTED <b>001</b></div>
+      </div>
+    </section>
+
+    <section class="arena-section">
+      <div class="section-heading">
+        <div><div class="section-kicker">01 / CHOOSE YOUR ARENA</div><h2>Pick a world.</h2></div>
+        <div class="section-hint">Each arena has its own layout, objects and routes.</div>
+      </div>
+      <div class="map-grid" id="map-grid">
+        <button class="map-card selected" data-map="neon" aria-pressed="true">
+          <span class="map-number">01</span>
+          <span class="map-visual map-neon"><i class="map-building b1"></i><i class="map-building b2"></i><i class="map-building b3"></i><i class="map-road"></i><i class="map-rift"></i></span>
+          <span class="map-card-info"><span><b>NEON CITY</b><small>THE CONCRETE JUNGLE</small></span><span class="map-arrow">↗</span></span>
+          <span class="map-card-line"></span>
+        </button>
+        <button class="map-card" data-map="harbor" aria-pressed="false">
+          <span class="map-number">02</span>
+          <span class="map-visual map-harbor"><i class="harbor-water"></i><i class="harbor-crane"></i><i class="harbor-box box-a"></i><i class="harbor-box box-b"></i><i class="harbor-boat"></i></span>
+          <span class="map-card-info"><span><b>HARBOR DISTRICT</b><small>DOCKS AFTER DARK</small></span><span class="map-arrow">↗</span></span>
+          <span class="map-card-line"></span>
+        </button>
+        <button class="map-card" data-map="grove" aria-pressed="false">
+          <span class="map-number">03</span>
+          <span class="map-visual map-grove"><i class="grove-pond"></i><i class="grove-tree tree-a"></i><i class="grove-tree tree-b"></i><i class="grove-house"></i><i class="grove-path"></i></span>
+          <span class="map-card-info"><span><b>VERDANT GROVE</b><small>WHERE NATURE RETURNS</small></span><span class="map-arrow">↗</span></span>
+          <span class="map-card-line"></span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="menu-footer">
+      <div class="footer-player">
+        <span class="player-orb" id="menu-player-orb"></span>
+        <span class="footer-player-text"><small>PLAYING AS</small><strong id="menu-player-name">Rift Runner</strong></span>
+        <button class="text-button" id="edit-name-button">EDIT ↗</button>
+      </div>
+      <div class="footer-stats">
+        <div><small>YOUR LEVEL</small><strong id="menu-level">01</strong></div>
+        <div><small>WINS</small><strong id="menu-wins">0</strong></div>
+        <div><small>BEST SCORE</small><strong id="menu-best">0</strong></div>
+      </div>
+      <div class="footer-version">RIFT.IO <span>v1.0.0</span><br><small>BUILT TO BEND REALITY</small></div>
+    </footer>
+  </main>
+
+  <section id="game-screen" class="game-screen" hidden>
+    <canvas id="game-canvas" aria-label="RIFT.IO game world"></canvas>
+    <div class="game-vignette"></div>
+    <header class="game-hud-top">
+      <div class="hud-brand"><span class="brand-mark small"><span></span><i></i></span><b>RIFT<span>.IO</span></b><small id="hud-map-name">NEON CITY</small></div>
+      <div class="timer-card"><small>TIME LEFT</small><strong id="timer-value">03:00</strong><div class="timer-track"><i id="timer-fill"></i></div></div>
+      <div class="hud-actions"><div class="hud-online"><span class="live-dot"></span><b id="hud-online">1</b><small>IN ARENA</small></div><button class="icon-button hud-menu-button" id="pause-button" aria-label="Pause">Ⅱ</button></div>
+    </header>
+    <aside class="leaderboard-panel">
+      <div class="panel-label"><span>LIVE RANKING</span><i></i></div>
+      <ol id="leaderboard-list"><li class="leader-empty">Finding rivals...</li></ol>
+    </aside>
+    <div class="player-stats">
+      <div class="stat-score"><small>YOUR SCORE</small><strong id="hud-score">0</strong><span id="hud-rank">#1 IN ARENA</span></div>
+      <div class="mass-meter"><div class="mass-label"><span>RIFT MASS</span><b id="hud-mass">18</b></div><div class="mass-track"><i id="mass-fill"></i></div></div>
+    </div>
+    <div class="minimap-frame"><canvas id="minimap" width="160" height="112"></canvas><span>SECTOR MAP</span></div>
+    <div class="boost-panel"><div class="boost-copy"><b>RIFT SURGE</b><small>HOLD SPACE</small></div><div class="boost-track"><i id="boost-fill"></i></div></div>
+    <div class="control-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span><i></i><kbd>SHIFT</kbd><span>BOOST</span></div>
+    <div id="mobile-joystick" class="mobile-joystick" aria-label="Bewegungssteuerung"><div class="joystick-base"><div class="joystick-knob"></div></div></div>
+    <button id="mobile-boost" class="mobile-boost">SURGE <span>↑</span></button>
+    <div id="game-toast" class="game-toast" aria-live="polite"></div>
+
+    <div id="round-overlay" class="round-overlay" hidden>
+      <div class="round-card">
+        <div class="round-kicker">ROUND COMPLETE</div>
+        <div class="round-title">THE RIFT<br><span>HAS SPOKEN.</span></div>
+        <div id="round-winner" class="round-winner"></div>
+        <div id="round-results" class="round-results"></div>
+        <div class="round-footer"><span>NEW ROUND IN <b id="next-round-count">11</b>S</span><button class="primary-button compact" id="results-continue">CONTINUE <span>→</span></button></div>
+        <button class="quiet-button" id="results-menu">BACK TO MENU</button>
+      </div>
+    </div>
+
+    <div id="pause-overlay" class="pause-overlay" hidden>
+      <div class="pause-card">
+        <div class="section-kicker">RIFT CONTROL</div><h2>Take a breath.</h2><p>The arena keeps moving while you are away. Rejoin when you are ready.</p>
+        <button class="primary-button full" id="resume-button">BACK TO THE ARENA <span>→</span></button>
+        <button class="secondary-button full" id="pause-menu-button">LEAVE MATCH</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="modal-layer" class="modal-layer" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+  <div id="toast" class="menu-toast" role="status" aria-live="polite"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/game.js"></script>
+</body>
+</html>
