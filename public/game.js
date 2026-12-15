@@ -611,43 +611,104 @@
       context.fillStyle = '#ffe6ad'; context.fillRect(w*.39,-h*.27,3,4); context.fillRect(w*.39,h*.1,3,4);
     } else if (['house','shop','tower','warehouse'].includes(object.kind)) {
       const palettes = {
-        house: [['#b88769','#d5aa80','#674e48'],['#7c9a9a','#a7bdb0','#3d5a5d'],['#a38c75','#d0b38f','#615d5a'],['#8d91b3','#bbc0d0','#535b77']],
-        shop: [['#ba806b','#d7ad82','#e3c88a'],['#638e9b','#9bb9b8','#d7bd86'],['#9b8fba','#c8b7d5','#e2c99a'],['#8f9878','#bcc29a','#e3c98d']],
-        tower: [['#586d83','#8fa8b4','#d8c58f'],['#6d6c95','#aaa3c4','#e0cba0'],['#547f87','#9bb9b7','#e7c992'],['#806c82','#b5a2ad','#e3c89d']],
-        warehouse: [['#637f87','#9cb0a9','#bd9d71'],['#927760','#c0a184','#6c6860'],['#6d8793','#a7bcc0','#d3b47e'],['#8d7e6a','#bca78b','#d1be99']]
+        house: [['#9d715d','#d5a77d','#604b48','#e4c49b'],['#638d8d','#a9c1b2','#3b5c5b','#e2d5a9'],['#8d7868','#cbb08d','#595551','#e6d3ae'],['#777fa0','#b6bdd0','#4c5873','#ead3a2']],
+        shop: [['#a96e61','#d8a77a','#e0bd79','#f1d5a1'],['#507e8b','#a1b9b8','#d7bb7f','#e8d4a0'],['#8d78a9','#c9b5d3','#e0bf88','#e8d8ae'],['#758b6c','#b9c59e','#d9bd7d','#e9d8a9']],
+        tower: [['#4e677e','#8baab6','#d9c48f','#c0d8db'],['#68698e','#aaa7c8','#e0cba0','#d3e3df'],['#467c83','#9dbdb8','#e7c992','#d0e7e0'],['#75677c','#b4a1ad','#e3c89d','#d8dfdf']],
+        warehouse: [['#557a82','#9eb6af','#bc986b','#d5e0d0'],['#846a56','#c2a184','#6c6860','#e4d4b3'],['#647f91','#a8c0c3','#d3b47e','#d4e4dc'],['#7c735f','#bca78b','#d1be99','#e7dfc7']]
       };
       const palette = palettes[object.kind][shade];
-      context.shadowColor = 'rgba(0,0,0,.32)'; context.shadowBlur = 10; context.shadowOffsetY = 7;
-      context.fillStyle = '#15232c'; roundedRect(context,-w/2-3,-h/2+5,w+6,h,7); context.fill();
-      context.shadowColor = 'transparent';
-      context.fillStyle = palette[0]; roundedRect(context,-w/2,-h/2,w,h,6); context.fill();
+      const isTower = object.kind === 'tower';
+      const isShop = object.kind === 'shop';
+      const isHouse = object.kind === 'house';
+      const isWarehouse = object.kind === 'warehouse';
+      const left = -w / 2, top = -h / 2;
+      const roofDepth = isTower ? 9 : 12;
+      // Long cast shadow and raised foundation add readable height to the block.
+      context.fillStyle = 'rgba(0,0,0,.28)';
+      roundedRect(context,left+9,top+15,w,h,7); context.fill();
+      context.fillStyle = '#17242b';
+      roundedRect(context,left-3,top+7,w+7,h,6); context.fill();
+      // Right and bottom faces form a restrained 2.5D extrusion.
+      context.fillStyle = palette[2];
+      context.beginPath();
+      context.moveTo(left+w,top+roofDepth); context.lineTo(left+w+8,top+roofDepth+7);
+      context.lineTo(left+w+8,top+h+7); context.lineTo(left+w,top+h); context.closePath(); context.fill();
+      context.beginPath();
+      context.moveTo(left,top+h); context.lineTo(left+w,top+h);
+      context.lineTo(left+w+8,top+h+7); context.lineTo(left+7,top+h+7); context.closePath(); context.fill();
+      // Main façade.
+      context.fillStyle = palette[0];
+      roundedRect(context,left,top,w,h,5); context.fill();
+      // Roof surface and trim.
       context.fillStyle = palette[1];
-      if (object.kind === 'tower') {
-        context.beginPath(); context.moveTo(-w*.5,-h*.38); context.lineTo(-w*.35,-h*.5); context.lineTo(w*.35,-h*.5); context.lineTo(w*.5,-h*.38); context.closePath(); context.fill();
+      roundedRect(context,left+3,top+3,w-6,h-6,4); context.fill();
+      context.strokeStyle = 'rgba(239,247,231,.32)'; context.lineWidth = 2;
+      context.strokeRect(left+4,top+4,w-8,h-8);
+      context.strokeStyle = 'rgba(20,36,48,.35)'; context.lineWidth = 1;
+      context.strokeRect(left+9,top+9,w-18,h-18);
+
+      if (isHouse) {
+        // House roofs have two contrasting planes, a chimney and a skylight.
+        context.fillStyle = palette[2];
+        context.beginPath();
+        context.moveTo(left+8,top+12); context.lineTo(0,top-12); context.lineTo(w-8,top+12); context.closePath(); context.fill();
+        context.fillStyle = palette[3];
+        context.beginPath();
+        context.moveTo(left+8,top+12); context.lineTo(0,top-12); context.lineTo(0,top+12); context.closePath(); context.fill();
+        context.fillStyle = '#594a45'; context.fillRect(w*.23,top-7,8,17);
+        context.fillStyle = 'rgba(233,246,220,.65)'; context.fillRect(-w*.1,top+4,w*.2,5);
+        context.fillStyle = '#29404a'; roundedRect(context,-w*.12,h*.08,w*.24,h*.32,2); context.fill();
+        context.fillStyle = 'rgba(224,243,239,.5)'; context.fillRect(-w*.31,h*.13,w*.13,h*.13); context.fillRect(w*.18,h*.13,w*.13,h*.13);
+        context.fillStyle = 'rgba(239,221,176,.85)'; context.fillRect(-2,h*.2,4,4);
+      } else if (isShop) {
+        // Storefront canopy, display windows and a subtle sign panel.
+        context.fillStyle = '#253b4a';
+        roundedRect(context,-w*.39,-h*.03,w*.78,h*.5,3); context.fill();
+        context.fillStyle = 'rgba(165,224,225,.68)';
+        context.fillRect(-w*.35,0,w*.7,h*.19);
+        context.fillStyle = palette[3];
+        context.fillRect(-w*.42,-h*.12,w*.84,h*.12);
+        context.fillStyle = '#304554'; context.fillRect(-w*.11,h*.05,w*.22,h*.43);
+        context.fillStyle = 'rgba(238,247,231,.75)'; context.fillRect(-w*.34,-h*.27,w*.68,Math.max(5,h*.07));
+        context.fillStyle = 'rgba(34,56,66,.85)'; context.font = '600 6px "DM Mono",monospace'; context.textAlign = 'center';
+        context.fillText(['MARKET','NOVA','CORNER','CAFE'][shade],0,-h*.215);
+        context.fillStyle = 'rgba(255,218,137,.8)'; context.fillRect(-w*.32,h*.22,4,4); context.fillRect(w*.28,h*.22,4,4);
+      } else if (isWarehouse) {
+        // Loading bay doors and roof vents.
+        context.fillStyle = '#2c4148';
+        roundedRect(context,-w*.24,-h*.02,w*.48,h*.5,3); context.fill();
+        context.strokeStyle = 'rgba(213,226,209,.38)'; context.lineWidth = 2;
+        for (let k=1;k<5;k++) { context.beginPath(); context.moveTo(-w*.21,-h*.02+k*h*.095); context.lineTo(w*.21,-h*.02+k*h*.095); context.stroke(); }
+        context.fillStyle = palette[3];
+        roundedRect(context,-w*.39,-h*.37,w*.22,h*.18,3); context.fill();
+        roundedRect(context,w*.17,-h*.37,w*.22,h*.18,3); context.fill();
+        context.fillStyle = '#e0bf85'; context.fillRect(-w*.08,h*.28,w*.16,4);
       } else {
-        context.fillRect(-w/2,-h/2,w,h*.16);
+        // Tower rooftop: mechanical core, antenna and modular skylights.
+        context.fillStyle = 'rgba(25,43,59,.58)';
+        roundedRect(context,-w*.34,-h*.35,w*.68,h*.62,4); context.fill();
+        context.fillStyle = palette[3];
+        for (let row=0; row<3; row++) for (let col=0; col<3; col++) {
+          const wx = -w*.24 + col*w*.22;
+          const wy = -h*.27 + row*h*.19;
+          context.fillRect(wx,wy,w*.12,h*.1);
+          context.fillStyle = 'rgba(236,246,228,.48)'; context.fillRect(wx+2,wy+2,w*.12-4,2);
+          context.fillStyle = palette[3];
+        }
+        context.fillStyle = '#304653'; roundedRect(context,-w*.08,h*.22,w*.16,h*.16,3); context.fill();
+        context.strokeStyle = 'rgba(210,234,234,.72)'; context.lineWidth = 2;
+        context.beginPath(); context.moveTo(0,-h*.36); context.lineTo(0,-h*.53); context.stroke();
+        context.fillStyle = '#d1f6ff'; context.beginPath(); context.arc(0,-h*.54,3,0,Math.PI*2); context.fill();
       }
-      context.fillStyle = 'rgba(24,46,58,.72)';
-      const cols = object.kind === 'tower' ? 4 : 3;
-      const rows = object.kind === 'tower' ? 5 : 3;
-      const cellW = (w*.72) / cols;
-      const cellH = (h*.62) / rows;
-      for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
-        const wx = -w*.36 + col*cellW + 3;
-        const wy = -h*.27 + row*cellH + 3;
-        context.fillRect(wx,wy,Math.max(4,cellW-7),Math.max(5,cellH-7));
-        context.fillStyle = 'rgba(213,234,216,.22)'; context.fillRect(wx+1,wy+1,Math.max(2,cellW-10),1); context.fillStyle = 'rgba(24,46,58,.72)';
+      // Roof machinery and small edge highlights.
+      context.fillStyle = 'rgba(26,43,54,.58)';
+      if (!isHouse && !isShop) {
+        roundedRect(context,left+w*.66,top+h*.64,w*.19,h*.13,3); context.fill();
+        context.fillStyle = 'rgba(201,226,220,.3)'; context.fillRect(left+w*.68,top+h*.67,w*.14,2);
       }
-      if (object.kind === 'shop') {
-        context.fillStyle = palette[2]; context.fillRect(-w*.43,h*.22,w*.86,h*.13);
-        context.fillStyle = '#253847'; context.fillRect(-w*.1,h*.07,w*.2,h*.33);
-      } else if (object.kind === 'house') {
-        context.fillStyle = palette[2]; context.fillRect(-w*.1,h*.08,w*.2,h*.42);
-      } else if (object.kind === 'warehouse') {
-        context.fillStyle = palette[2]; context.fillRect(-w*.21,h*.14,w*.42,h*.34);
-        context.strokeStyle = 'rgba(40,56,63,.7)'; context.lineWidth = 2; context.strokeRect(-w*.21,h*.14,w*.42,h*.34);
-      }
-      context.strokeStyle = 'rgba(255,255,255,.17)'; context.lineWidth = 2; context.strokeRect(-w/2+2,-h/2+2,w-4,h-4);
+      context.strokeStyle = 'rgba(247,249,230,.24)'; context.lineWidth = 1;
+      context.beginPath(); context.moveTo(left+7,top+5); context.lineTo(left+w-7,top+5); context.stroke();
+      context.fillStyle = 'rgba(18,32,42,.35)'; context.fillRect(left+4,top+h-5,w-8,3);
     } else if (object.kind === 'container') {
       context.shadowColor = 'rgba(0,0,0,.3)'; context.shadowBlur = 7; context.shadowOffsetY = 4;
       context.fillStyle = ['#b76f54','#528d98','#8a81ad','#b99b62'][shade]; roundedRect(context,-w/2,-h/2,w,h,3); context.fill();
