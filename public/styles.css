@@ -694,3 +694,24 @@ body:before {
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Motion polish and final contrast pass */
+@keyframes rift-spin { to { transform: rotate(394deg); } }
+@keyframes rift-spin-reverse { to { transform: rotate(-404deg); } }
+@keyframes portal-breathe { 0%,100% { filter: drop-shadow(0 0 23px rgba(68,194,255,.35)); } 50% { filter: drop-shadow(0 0 34px rgba(126,160,255,.55)); } }
+@keyframes skyline-glow { 0%,100% { opacity: .46; } 50% { opacity: .78; } }
+@keyframes spark-drift { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(12deg); } }
+.ring-one { animation: rift-spin 18s linear infinite; }
+.ring-two { animation: rift-spin-reverse 24s linear infinite; }
+.art-portal { animation: portal-breathe 4s ease-in-out infinite; }
+.city-back i:nth-child(odd):after { animation: skyline-glow 3.8s ease-in-out infinite; }
+.art-spark { animation: spark-drift 4.5s ease-in-out infinite; }
+.spark-two { animation-delay: -2.2s; }
+.map-rift { animation: portal-breathe 4s ease-in-out infinite; }
+.map-card.selected .map-card-line { box-shadow: 0 0 12px rgba(131,234,255,.2); }
+.primary-button .button-icon { transition: transform .2s; }
+.primary-button:hover .button-icon { transform: translate(2px,-2px); }
+@media (prefers-reduced-motion: reduce) {
+  .ring-one,.ring-two,.art-portal,.city-back i:nth-child(odd):after,.art-spark,.map-rift { animation: none !important; }
+}
